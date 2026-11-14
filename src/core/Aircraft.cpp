@@ -218,10 +218,12 @@ std::shared_ptr<Aircraft> Aircraft::fromJson(const json& j)
     // Create instance using your factory method
     auto aircraft = Aircraft::creat(model, totalSeats);
 
-    // Clear any default seats and load from JSON
-    aircraft->seats.clear();
-    for (const auto& seatJson : j.at("seats")) {
-        aircraft->seats.push_back(Seat::fromJson(seatJson));
+    // Clear any default seats and load from JSON if present
+    if (j.contains("seats")) {
+        aircraft->seats.clear();
+        for (const auto& seatJson : j.at("seats")) {
+            aircraft->seats.push_back(Seat::fromJson(seatJson));
+        }
     }
 
     return aircraft;
