@@ -1,4 +1,17 @@
+# Build and binary artifacts
 /bin/
 /build/
+*.exe
+
+# IDE and Editor configurations
 /.vscode/
+
+# CI / Test Outputs and Reports
+/reports/
+*.log
+*.dmp
+*.xml
+data/test_env/reports/
+
+# Media artifacts
 *.mp4
