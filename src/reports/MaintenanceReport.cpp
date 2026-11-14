@@ -9,7 +9,7 @@
 
 using json = nlohmann::json;
 
-MaintenanceReport::MaintenanceReport() : logsPath("data/logs.json") {}
+MaintenanceReport::MaintenanceReport() : logsPath(PathConfig::getMaintenanceLogsPath()) {}
 
 
 std::string MaintenanceReport::extractMonthYearFromDateString(const std::string& dateStr)
@@ -79,6 +79,7 @@ void MaintenanceReport::generate(const std::string& monthYear)
     std::string reportBody = ss.str();
     std::cout << "Generating Maintenance Report for " << monthYear << "...\n";
     std::cout << reportBody << std::endl;
-    saveToTxt("data/reports/maintenanceReports.txt", reportBody);
-    std::cout << "Maintenance report saved to data/reports/maintenanceReports.txt\n\n";
+    std::string outPath = PathConfig::getPath("reports/maintenanceReports.txt");
+    saveToTxt(outPath, reportBody);
+    std::cout << "Maintenance report saved to " << outPath << "\n\n";
 }

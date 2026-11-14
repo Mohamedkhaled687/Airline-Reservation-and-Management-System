@@ -13,6 +13,9 @@
 class ReservationService
 {
 public:
+    // Optional configuration for persistence paths (defaults to "data")
+    static void setDataDir(const std::string& dir);
+
     // Controlled entry points for sensitive operations
 
     static std::shared_ptr<Reservation> reserve(

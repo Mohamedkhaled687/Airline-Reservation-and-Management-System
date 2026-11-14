@@ -7,24 +7,24 @@
 // Constructor (new instance for signup) , pwd isn't hashed
 Administrator::Administrator(const std::string& uname, const std::string& plainPwd) : 
                             IUser(uname, "A" + IdGenerator::generateId(), plainPwd, Roles::Administrator, IsPasswordHashed::no ),
-                            flightRepo("data/flight.json"),
-                            reservationRepo("data/reservations.json"),
-                            passengerRepo("data/passengers.json"),
-                            agentRepo("data/bookingAgents.json"),
-                            adminRepo("data/administrators.json"),
-                            aircraftRepo("data/aircrafts.json"),
-                            maintenanceRepo("data/logs.json") {}
+                            flightRepo(PathConfig::getFlightsPath()),
+                            reservationRepo(PathConfig::getReservationsPath()),
+                            passengerRepo(PathConfig::getPassengersPath()),
+                            agentRepo(PathConfig::getBookingAgentsPath()),
+                            adminRepo(PathConfig::getAdministratorsPath()),
+                            aircraftRepo(PathConfig::getAircraftsPath()),
+                            maintenanceRepo(PathConfig::getMaintenanceLogsPath()) {}
                             
 // Constructor (old instance for fromJson), pwd is hashed
 Administrator::Administrator(const std::string& uname, const std::string& id , const std::string& hashedPwd) : 
                             IUser(uname, id , hashedPwd, Roles::Administrator, IsPasswordHashed::yes),
-                            flightRepo("data/flight.json"),
-                            reservationRepo("data/reservations.json"),
-                            passengerRepo("data/passengers.json"),
-                            agentRepo("data/bookingAgents.json"),
-                            adminRepo("data/administrators.json"),
-                            aircraftRepo("data/aircrafts.json"),
-                            maintenanceRepo("data/logs.json") {}
+                            flightRepo(PathConfig::getFlightsPath()),
+                            reservationRepo(PathConfig::getReservationsPath()),
+                            passengerRepo(PathConfig::getPassengersPath()),
+                            agentRepo(PathConfig::getBookingAgentsPath()),
+                            adminRepo(PathConfig::getAdministratorsPath()),
+                            aircraftRepo(PathConfig::getAircraftsPath()),
+                            maintenanceRepo(PathConfig::getMaintenanceLogsPath()) {}
 
 // Flight Management
 
@@ -209,7 +209,7 @@ bool Administrator::assignCrewToFlight(std::shared_ptr<Flight> flight,
     flight->assignPilot(pilot);
     flight->assignFlightAttendant(attendant);
 
-    FlightRepository repo("data/flights.json");
+    FlightRepository repo(PathConfig::getFlightsPath());
     return repo.updateById(flight->getFlightNumber(), flight->toJson());
 }
 

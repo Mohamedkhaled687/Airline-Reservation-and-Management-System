@@ -121,7 +121,7 @@ std::vector<std::shared_ptr<Flight>> FlightRepository::findFlights(
 
     try
     {
-        json flightsJson = JsonHandler::loadJson("data/flights.json");
+        json flightsJson = JsonHandler::loadJson(filePath);
 
         if (!flightsJson.is_array())
         {

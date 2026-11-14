@@ -26,7 +26,7 @@ bool AdministratorRepository::updateById(const std::string& id, const json& upda
 
 bool AdministratorRepository::removeById(const std::string& id)
 {
-    return RepositoryUtils::removeById(filePath, "usreId", id);
+    return RepositoryUtils::removeById(filePath, "userId", id);
 }
 
 std::optional<json> AdministratorRepository::findByUsername(const std::string& username) const

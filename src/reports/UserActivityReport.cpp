@@ -10,10 +10,10 @@
 
 using json = nlohmann::json;
 
-UserActivityReport::UserActivityReport() :  reservationsPath("data/reservations.json"),
-                                            passengersPath("data/passengers.json"),
-                                            agentsPath("data/bookingAgents.json"),
-                                            adminsPath("data/administrators.json") {}
+UserActivityReport::UserActivityReport() :  reservationsPath(PathConfig::getReservationsPath()),
+                                            passengersPath(PathConfig::getPassengersPath()),
+                                            agentsPath(PathConfig::getBookingAgentsPath()),
+                                            adminsPath(PathConfig::getAdministratorsPath()) {}
 
 std::string UserActivityReport::extractMonthYearFromDateString(const std::string& dateStr)
 {
@@ -104,6 +104,7 @@ void UserActivityReport::generate(const std::string& monthYear)
 
     std::cout << "Generating User Activity Report for " << monthYear << "...\n";
     std::cout << reportBody << std::endl;
-    saveToTxt("data/reports/userActivityReports.txt", reportBody);
-    std::cout << "User activity report saved to data/reports/userActivityReports.txt\n\n";
+    std::string outPath = PathConfig::getPath("reports/userActivityReports.txt");
+    saveToTxt(outPath, reportBody);
+    std::cout << "User activity report saved to " << outPath << "\n\n";
 }

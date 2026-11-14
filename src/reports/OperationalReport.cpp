@@ -14,7 +14,7 @@
 
 using json = nlohmann::json;
 
-OperationalReport::OperationalReport() : flightsPath("data/flights.json"), reservationsPath("data/reservations.json") {}
+OperationalReport::OperationalReport() : flightsPath(PathConfig::getFlightsPath()), reservationsPath(PathConfig::getReservationsPath()) {}
 
 
 std::string OperationalReport::toLower(const std::string& s)
@@ -50,8 +50,8 @@ void OperationalReport::generate(const std::string& monthYear)
 {
     std::cout << "Generating Operational Report for " << monthYear << "...\n";
 
-    json flightsData = JsonHandler::loadJson("data/flights.json");
-    json reservationsData = JsonHandler::loadJson("data/reservations.json");
+    json flightsData = JsonHandler::loadJson(flightsPath);
+    json reservationsData = JsonHandler::loadJson(reservationsPath);
 
     if (!flightsData.is_array() || flightsData.empty())
     {
@@ -177,8 +177,8 @@ void OperationalReport::generate(const std::string& monthYear)
     report << "----------------------------------------\n";
 
     // ---- File handling ----
-    std::filesystem::create_directories("data/reports");
-    std::string outputPath = "data/reports/operationalReports.txt";
+    std::filesystem::create_directories(PathConfig::getReportsDir());
+    std::string outputPath = PathConfig::getPath("reports/operationalReports.txt");
 
     // Load old reports if any
     std::vector<std::string> existingReports;
@@ -241,8 +241,8 @@ void OperationalReport::generate(const std::string& monthYear)
 {
     std::cout << "Generating Operational Report for " << monthYear << "...\n";
 
-    json flightsData = JsonHandler::loadJson("data/flights.json");
-    json reservationsData = JsonHandler::loadJson("data/reservations.json");
+    json flightsData = JsonHandler::loadJson(flightsPath);
+    json reservationsData = JsonHandler::loadJson(reservationsPath);
 
     if (!flightsData.is_array() || flightsData.empty()) {
         std::cout << "No flight data found.\n";
@@ -337,8 +337,8 @@ void OperationalReport::generate(const std::string& monthYear)
     std::string currentReportText = report.str();
 
     // === File Handling: replace same month, keep others sorted descendingly ===
-    std::filesystem::create_directories("data/reports");
-    std::string outputPath = "data/reports/operationalReports.txt";
+    std::filesystem::create_directories(PathConfig::getReportsDir());
+    std::string outputPath = PathConfig::getPath("reports/operationalReports.txt");
 
     // Read all existing reports (split by delimiter)
     std::vector<std::string> allReports;

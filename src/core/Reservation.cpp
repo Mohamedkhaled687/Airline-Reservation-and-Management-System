@@ -158,7 +158,7 @@ Reservation Reservation::fromJson(const json& j)
         {
             std::string pid = j["passengerId"].get<std::string>();
 
-            PassengerRepository prepo("data/passengers.json");
+            PassengerRepository prepo(PathConfig::getPassengersPath());
             auto pjson = prepo.findById(pid);
 
             if (pjson)
@@ -182,7 +182,7 @@ Reservation Reservation::fromJson(const json& j)
         {
             std::string aid = j["agentId"].get<std::string>();
 
-            BookingAgentRepository arepo("data/bookingAgents.json");
+            BookingAgentRepository arepo(PathConfig::getBookingAgentsPath());
             auto ajson = arepo.findById(aid);
 
             if (ajson)
@@ -204,7 +204,7 @@ Reservation Reservation::fromJson(const json& j)
         if (j.contains("flightNumber"))
         {
             std::string fno = j["flightNumber"].get<std::string>();
-            FlightRepository frepo("data/flights.json");
+            FlightRepository frepo(PathConfig::getFlightsPath());
             auto fjson = frepo.findById(fno);
 
             if (fjson)
