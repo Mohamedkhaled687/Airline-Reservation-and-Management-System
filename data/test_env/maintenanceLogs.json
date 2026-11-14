@@ -1,0 +1,80 @@
+[
+    {
+        "aircraftModel": "Boeing 737",
+        "description": "Engine vibration check and oil replacement",
+        "engineerName": "Eng/ Ava Davis",
+        "logId": "LOG699"
+    },
+    {
+        "aircraftModel": "Airbus A320",
+        "description": "needs general maintenance",
+        "engineerName": "Eng/ Ava Davis",
+        "logId": "LOG455"
+    },
+    {
+        "aircraftModel": "Boeing 737",
+        "description": "Engin needs check up",
+        "engineerName": "Eng/ Noah Wilson",
+        "logId": "LOG536"
+    },
+    {
+        "aircraftModel": "Boeing 737",
+        "description": "needs check up",
+        "engineerName": "Eng/ Ethan Johnson",
+        "logId": "LOG463"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ Ava Davis",
+        "logId": "LOG326"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ Ethan Johnson",
+        "logId": "LOG136"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ Ethan Johnson",
+        "logId": "LOG520"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ Noah Wilson",
+        "logId": "LOG586"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ Ava Davis",
+        "logId": "LOG476"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ Noah Wilson",
+        "logId": "LOG814"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ James Miller",
+        "logId": "LOG721"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ Ethan Johnson",
+        "logId": "LOG377"
+    },
+    {
+        "aircraftModel": "Boeing 787",
+        "description": "Routine 100-hour inspection",
+        "engineerName": "Eng/ Noah Wilson",
+        "logId": "LOG768"
+    }
+]
