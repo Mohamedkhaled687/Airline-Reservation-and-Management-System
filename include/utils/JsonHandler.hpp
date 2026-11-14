@@ -1,7 +1,7 @@
 #ifndef JSONHANDLER_HPP
 #define JSONHANDLER_HPP
 
-#include <nlohmann/json.hpp>
+#include <external/nlohmann/json.hpp>
 
 using json = nlohmann::json;
 

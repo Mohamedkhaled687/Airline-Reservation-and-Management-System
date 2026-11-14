@@ -1,5 +1,5 @@
 #include <iostream>
-#include "Cash.hpp"
+#include "payment/Cash.hpp"
 
 // Constructor
 Cash::Cash(double amt) : IPayment(amt, Methods::Cash) {}

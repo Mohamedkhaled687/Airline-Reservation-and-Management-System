@@ -1,7 +1,7 @@
 #ifndef BOOKINGAGENTREPOSITORY_HPP
 #define BOOKINGAGENTREPOSITORY_HPP
 
-#include "IUserRepository.hpp"
+#include "repositories/IUserRepository.hpp"
 
 class BookingAgentRepository : public IUserRepository
 {

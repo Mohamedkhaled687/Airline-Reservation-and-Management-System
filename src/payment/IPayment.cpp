@@ -1,4 +1,4 @@
-#include "IPayment.hpp"
+#include "payment/IPayment.hpp"
 
 // Constructor
 IPayment::IPayment(double amt, Methods m) : amount(amt), method(m) {}

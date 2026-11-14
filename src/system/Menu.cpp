@@ -1,4 +1,4 @@
-#include "Menu.hpp"
+#include "system/Menu.hpp"
 
 #include <iostream>
 #include <iomanip>
@@ -8,9 +8,9 @@
 #include "roles/Administrator.hpp"
 #include "roles/BookingAgent.hpp"
 #include "roles/Passenger.hpp"
-#include "ICrewMember.hpp"
-#include "Pilot.hpp"
-#include "FlightAttendent.hpp"
+#include "crew/ICrewMember.hpp"
+#include "crew/Pilot.hpp"
+#include "crew/FlightAttendent.hpp"
 #include "repositories/FlightRepository.hpp"
 #include "repositories/PassengerRepository.hpp"
 #include "repositories/BookingAgentRepository.hpp"

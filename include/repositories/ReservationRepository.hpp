@@ -1,7 +1,7 @@
 #ifndef RESERVATIONREPOSITORY_HPP
 #define RESERVATIONREPOSITORY_HPP
 
-#include "IRepository.hpp"
+#include "repositories/IRepository.hpp"
 
 class ReservationRepository : public IRepository
 {

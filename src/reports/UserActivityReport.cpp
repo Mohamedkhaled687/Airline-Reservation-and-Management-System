@@ -1,6 +1,7 @@
-#include "UserActivityReport.hpp"
-#include "RepositoryUtils.hpp"
-#include <nlohmann/json.hpp>
+#include "reports/UserActivityReport.hpp"
+#include "utils/RepositoryUtils.hpp"
+#include "utils/PathConfig.hpp"
+#include <external/nlohmann/json.hpp>
 #include <sstream>
 #include <map>
 #include <vector>

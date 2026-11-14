@@ -1,5 +1,5 @@
 #include <iostream>
-#include "CreditCard.hpp"
+#include "payment/CreditCard.hpp"
 
 // Constructor
 CreditCard::CreditCard(double amt, const std::string& cardNum) :

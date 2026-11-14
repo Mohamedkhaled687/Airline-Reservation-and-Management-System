@@ -1,7 +1,7 @@
 #ifndef AIRCRAFTREPOSITORY_HPP
 #define AIRCRAFTREPOSITORY_HPP
 
-#include "IRepository.hpp"
+#include "repositories/IRepository.hpp"
 
 class AircraftRepository : public IRepository
 {

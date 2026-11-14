@@ -1,7 +1,7 @@
 #ifndef BOOKINGAGENT_HPP
 #define BOOKINGAGENT_HPP
 
-#include "IUser.hpp"
+#include "roles/IUser.hpp"
 #include <memory>
 #include <string>
 #include <vector>

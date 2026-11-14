@@ -1,5 +1,5 @@
-#include "AdministratorRepository.hpp"
-#include "RepositoryUtils.hpp"
+#include "repositories/AdministratorRepository.hpp"
+#include "utils/RepositoryUtils.hpp"
 
 AdministratorRepository::AdministratorRepository(const std::string& path)
     : IUserRepository(path) {}

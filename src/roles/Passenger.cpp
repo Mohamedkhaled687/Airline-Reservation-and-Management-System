@@ -1,11 +1,11 @@
 #include <iostream>
 #include <iomanip>
-#include "Passenger.hpp"
-#include "ReservationService.hpp"
-#include "Flight.hpp"
-#include "Seat.hpp"
-#include "Reservation.hpp"
-#include "CheckIn.hpp"
+#include "roles/Passenger.hpp"
+#include "system/ReservationService.hpp"
+#include "core/Flight.hpp"
+#include "core/Seat.hpp"
+#include "core/Reservation.hpp"
+#include "system/CheckIn.hpp"
 
 // Constructor (new instance for signup)
 Passenger::Passenger(const std::string& uname, const std::string& plainPwd) :

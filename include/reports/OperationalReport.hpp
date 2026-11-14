@@ -1,7 +1,7 @@
 #ifndef OPERATIONALREPORT_HPP
 #define OPERATIONALREPORT_HPP
 
-#include "IReport.hpp"
+#include "reports/IReport.hpp"
 
 class OperationalReport : public IReport
 {

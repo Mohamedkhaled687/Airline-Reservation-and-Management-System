@@ -2,7 +2,7 @@
 #define FLIGHTATTENDANT_HPP
 
 #include <string>
-#include "ICrewMember.hpp"
+#include "crew/ICrewMember.hpp"
 
 class FlightAttendant : public ICrewMember
 {

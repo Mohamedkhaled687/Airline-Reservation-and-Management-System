@@ -1,16 +1,17 @@
 #include <iostream>
 #include <iomanip>
 #include <sstream>
-#include "Reservation.hpp"
-#include "IdGenerator.hpp"
-#include "Passenger.hpp"
-#include "BookingAgent.hpp"
-#include "Cash.hpp"
-#include "CreditCard.hpp"
-#include "PayPal.hpp"
-#include "PassengerRepository.hpp"
-#include "FlightRepository.hpp"
-#include "BookingAgentRepository.hpp"
+#include "core/Reservation.hpp"
+#include "utils/IdGenerator.hpp"
+#include "roles/Passenger.hpp"
+#include "roles/BookingAgent.hpp"
+#include "payment/Cash.hpp"
+#include "payment/CreditCard.hpp"
+#include "payment/PayPal.hpp"
+#include "repositories/PassengerRepository.hpp"
+#include "repositories/FlightRepository.hpp"
+#include "repositories/BookingAgentRepository.hpp"
+#include "utils/PathConfig.hpp"
 
 //Reservation::Reservation() : 
 //                                passenger(nullptr),

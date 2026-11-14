@@ -2,8 +2,8 @@
 #define IUSER_HPP
 
 #include <string>
-#include <nlohmann/json.hpp>
-#include "IdGenerator.hpp"
+#include <external/nlohmann/json.hpp>
+#include "utils/IdGenerator.hpp"
 
 using json = nlohmann::json; 
 

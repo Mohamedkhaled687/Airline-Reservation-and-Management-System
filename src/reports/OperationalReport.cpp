@@ -1,7 +1,8 @@
-#include "OperationalReport.hpp"
-#include "RepositoryUtils.hpp"
-#include "JsonHandler.hpp"
-#include <nlohmann/json.hpp>
+#include "reports/OperationalReport.hpp"
+#include "utils/RepositoryUtils.hpp"
+#include "utils/JsonHandler.hpp"
+#include "utils/PathConfig.hpp"
+#include <external/nlohmann/json.hpp>
 #include <sstream>
 #include <iomanip>
 #include <map>

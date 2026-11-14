@@ -1,7 +1,7 @@
 #ifndef CASH_HPP
 #define CASH_HPP
 
-#include "IPayment.hpp"
+#include "payment/IPayment.hpp"
 
 class Cash : public IPayment
 {

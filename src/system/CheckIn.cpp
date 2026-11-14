@@ -1,4 +1,4 @@
-#include "CheckIn.hpp"
+#include "system/CheckIn.hpp"
 #include <iostream>
 
 bool CheckIn::performCheckIn(const std::shared_ptr<Reservation>& reservation, const std::shared_ptr<IUser>& actor)

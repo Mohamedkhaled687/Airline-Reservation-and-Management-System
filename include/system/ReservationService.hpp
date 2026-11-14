@@ -3,11 +3,11 @@
 
 #include <memory>
 #include <optional>
-#include "CheckIn.hpp"
-#include "Flight.hpp"
-#include "IPayment.hpp"
-#include "Passenger.hpp"
-#include "BookingAgent.hpp"
+#include "system/CheckIn.hpp"
+#include "core/Flight.hpp"
+#include "payment/IPayment.hpp"
+#include "roles/Passenger.hpp"
+#include "roles/BookingAgent.hpp"
 
 
 class ReservationService

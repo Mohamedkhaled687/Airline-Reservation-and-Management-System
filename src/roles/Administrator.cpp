@@ -1,7 +1,7 @@
 #include <iostream>
-#include "Administrator.hpp"
-#include "RepositoryUtils.hpp"
-#include <RepositoryUtils.hpp>
+#include "roles/Administrator.hpp"
+#include "utils/RepositoryUtils.hpp"
+#include "utils/PathConfig.hpp"
 
 
 // Constructor (new instance for signup) , pwd isn't hashed

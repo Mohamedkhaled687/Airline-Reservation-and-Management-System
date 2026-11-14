@@ -1,7 +1,7 @@
 #ifndef REPOSITORY_UTILS_HPP
 #define REPOSITORY_UTILS_HPP
 
-#include <nlohmann/json.hpp>
+#include <external/nlohmann/json.hpp>
 #include <string>
 #include <optional>
 #include <vector>

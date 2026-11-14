@@ -1,7 +1,7 @@
 #ifndef IUSERREPOSITORY_HPP
 #define IUSERREPOSITORY_HPP
 
-#include <IRepository.hpp>
+#include <repositories/IRepository.hpp>
 #include <optional>
 
 class IUserRepository : public IRepository

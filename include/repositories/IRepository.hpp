@@ -1,11 +1,11 @@
 #ifndef IREPOSITORY_HPP
 #define IREPOSITORY_HPP
 
-#include <nlohmann/json.hpp>
+#include <external/nlohmann/json.hpp>
 #include <string>
 #include <vector>
 #include <optional>
-#include "JsonHandler.hpp"
+#include "utils/JsonHandler.hpp"
 
 using json = nlohmann::json;
 

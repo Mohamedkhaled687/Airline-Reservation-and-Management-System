@@ -1,8 +1,8 @@
 #ifndef AIRCRAFT_HPP
 #define AIRCRAFT_HPP
 
-#include "Seat.hpp"
-#include <nlohmann/json.hpp>
+#include "core/Seat.hpp"
+#include <external/nlohmann/json.hpp>
 #include <memory>
 #include <vector>
 #include <string>

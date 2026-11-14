@@ -4,13 +4,13 @@
 #include <memory>
 #include <string>
 #include <optional>
-#include "IUser.hpp"
-#include "Passenger.hpp"
-#include "BookingAgent.hpp"
-#include "Administrator.hpp"
-#include "AdministratorRepository.hpp"
-#include "BookingAgentRepository.hpp"
-#include "PassengerRepository.hpp"
+#include "roles/IUser.hpp"
+#include "roles/Passenger.hpp"
+#include "roles/BookingAgent.hpp"
+#include "roles/Administrator.hpp"
+#include "repositories/AdministratorRepository.hpp"
+#include "repositories/BookingAgentRepository.hpp"
+#include "repositories/PassengerRepository.hpp"
 
 class AuthenticationManager
 {

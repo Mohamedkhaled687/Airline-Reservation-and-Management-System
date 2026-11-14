@@ -1,7 +1,7 @@
 #ifndef MAINTENANCEREPORT_HPP
 #define MAINTENANCEREPORT_HPP
 
-#include "IReport.hpp"
+#include "reports/IReport.hpp"
 #include <string>
 
 class MaintenanceReport : public IReport

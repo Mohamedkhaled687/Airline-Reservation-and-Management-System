@@ -2,7 +2,7 @@
 #define PILOT_HPP
 
 #include <string>
-#include "ICrewMember.hpp"
+#include "crew/ICrewMember.hpp"
 
 class Pilot : public ICrewMember
 {

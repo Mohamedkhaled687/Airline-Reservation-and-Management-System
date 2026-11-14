@@ -4,10 +4,10 @@
 #include <string>
 #include <memory>
 #include <chrono>
-#include <nlohmann/json.hpp>
-#include "Aircraft.hpp"
-#include "Seat.hpp"
-#include "ICrewMember.hpp"
+#include <external/nlohmann/json.hpp>
+#include "core/Aircraft.hpp"
+#include "core/Seat.hpp"
+#include "crew/ICrewMember.hpp"
 
 using json = nlohmann::json;
 

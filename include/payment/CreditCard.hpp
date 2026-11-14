@@ -1,7 +1,7 @@
 #ifndef CREDITCARD_HPP
 #define CREDITCARD_HPP
 
-#include "IPayment.hpp"
+#include "payment/IPayment.hpp"
 #include <string>
 
 class CreditCard : public IPayment

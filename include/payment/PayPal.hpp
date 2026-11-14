@@ -1,7 +1,7 @@
 #ifndef PAYPAL_HPP
 #define PAYPAL_HPP
 
-#include "IPayment.hpp"
+#include "payment/IPayment.hpp"
 #include <string>
 
 class Paypal : public IPayment

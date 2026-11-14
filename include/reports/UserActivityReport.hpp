@@ -1,7 +1,7 @@
 #ifndef USERACTIVITYREPORT_HPP
 #define USERACTIVITYREPORT_HPP
 
-#include "IReport.hpp"
+#include "reports/IReport.hpp"
 #include <string>
 
 class UserActivityReport : public IReport

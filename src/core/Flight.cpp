@@ -1,7 +1,7 @@
-#include "Flight.hpp"
-#include "IdGenerator.hpp"
-#include "Pilot.hpp"
-#include "FlightAttendent.hpp"
+#include "core/Flight.hpp"
+#include "utils/IdGenerator.hpp"
+#include "crew/Pilot.hpp"
+#include "crew/FlightAttendent.hpp"
 #include <iostream>
 #include <sstream>
 #include <iomanip>

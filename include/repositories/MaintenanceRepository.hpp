@@ -1,7 +1,7 @@
 #ifndef MAINTENANCEREPOSITORY_HPP
 #define MAINTENANCEREPOSITORY_HPP
 
-#include "IRepository.hpp"
+#include "repositories/IRepository.hpp"
 
 class MaintenanceRepository : public IRepository
 {

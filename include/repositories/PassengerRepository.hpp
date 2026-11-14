@@ -1,7 +1,7 @@
 #ifndef PASSENGER_REPOSITORY_HPP
 #define PASSENGER_REPOSITORY_HPP
 
-#include "IUserRepository.hpp"
+#include "repositories/IUserRepository.hpp"
 
 class PassengerRepository : public IUserRepository
 {

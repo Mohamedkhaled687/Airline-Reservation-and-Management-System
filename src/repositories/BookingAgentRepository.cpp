@@ -1,5 +1,5 @@
-#include "BookingAgentRepository.hpp"
-#include "RepositoryUtils.hpp"
+#include "repositories/BookingAgentRepository.hpp"
+#include "utils/RepositoryUtils.hpp"
 
 BookingAgentRepository::BookingAgentRepository(const std::string& path)
     : IUserRepository(path)

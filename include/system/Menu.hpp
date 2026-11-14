@@ -4,7 +4,7 @@
 #include <memory>
 #include <string>
 #include <vector>
-#include <nlohmann/json.hpp>
+#include <external/nlohmann/json.hpp>
 
 using json = nlohmann::json;
 

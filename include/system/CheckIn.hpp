@@ -2,8 +2,8 @@
 #define CHECKIN_HPP
 
 #include <memory>
-#include "IUser.hpp"
-#include "Reservation.hpp"
+#include "roles/IUser.hpp"
+#include "core/Reservation.hpp"
 
 class ReservationService;            // Forward declaration
 

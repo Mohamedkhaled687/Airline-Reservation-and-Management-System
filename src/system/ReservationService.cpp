@@ -1,9 +1,15 @@
 #include <iostream>
 #include <sstream>
 #include <iomanip>
-#include "ReservationService.hpp"
-#include "ReservationRepository.hpp"
-#include "FlightRepository.hpp"
+#include "system/ReservationService.hpp"
+#include "repositories/ReservationRepository.hpp"
+#include "repositories/FlightRepository.hpp"
+#include "utils/PathConfig.hpp"
+
+void ReservationService::setDataDir(const std::string& dir)
+{
+    PathConfig::setDataDir(dir);
+}
 
 bool ReservationService::checkIn(const std::shared_ptr<IUser>& actor, const std::shared_ptr<Reservation>& reservation)
 {
@@ -53,7 +59,7 @@ bool ReservationService::checkIn(const std::shared_ptr<IUser>& actor, const std:
 
     // ✅ Persist updated reservation to JSON file
     {
-        ReservationRepository repo("data/reservations.json");
+        ReservationRepository repo(PathConfig::getReservationsPath());
         json updated = reservation->toJson();
 
         if (!repo.updateById(reservation->getReservationId(), updated))
@@ -155,7 +161,7 @@ bool ReservationService::checkIn(const std::shared_ptr<IUser>& actor, const std:
         //         << " cancelled successfully by passenger.\n";
 
         // ✅ Persist updated reservation
-    ReservationRepository repo("data/reservations.json");
+    ReservationRepository repo(PathConfig::getReservationsPath());
     json updated = reservation->toJson();
     if (!repo.updateById(reservation->getReservationId(), updated))
     {
@@ -168,7 +174,7 @@ bool ReservationService::checkIn(const std::shared_ptr<IUser>& actor, const std:
     {
         if (auto flight = reservation->getFlight())
         {
-            FlightRepository flightRepo("data/flights.json");
+            FlightRepository flightRepo(PathConfig::getFlightsPath());
             if (!flightRepo.updateById(flight->getFlightNumber(), flight->toJson()))
             {
                 std::cerr << "[ReservationService] Warning: Failed to persist flight update after cancellation: "
@@ -202,7 +208,7 @@ bool ReservationService::checkIn(const std::shared_ptr<IUser>& actor, const std:
                       << " cancelled successfully by booking agent.\n";
 
             // ✅ Persist updated reservation
-            ReservationRepository repo("data/reservations.json");
+            ReservationRepository repo(PathConfig::getReservationsPath());
             json updated = reservation->toJson();
             if (!repo.updateById(reservation->getReservationId(), updated))
             {
@@ -215,7 +221,7 @@ bool ReservationService::checkIn(const std::shared_ptr<IUser>& actor, const std:
             {
                 if (auto flight = reservation->getFlight())
                 {
-                    FlightRepository flightRepo("data/flights.json");
+                    FlightRepository flightRepo(PathConfig::getFlightsPath());
                     if (!flightRepo.updateById(flight->getFlightNumber(), flight->toJson()))
                     {
                         std::cerr << "[ReservationService] Warning: Failed to persist flight update after cancellation: "
@@ -436,7 +442,7 @@ std::shared_ptr<Reservation> ReservationService::reserve(
     // -----------------------------
     try
     {
-        FlightRepository flightRepo("data/flights.json");
+        FlightRepository flightRepo(PathConfig::getFlightsPath());
         flightRepo.updateById(flight->getFlightNumber(), flight->toJson());
     }
     catch (const std::exception& e)
@@ -448,7 +454,7 @@ std::shared_ptr<Reservation> ReservationService::reserve(
     // 4️⃣ Persist reservation
     // -----------------------------
     json j = reservation->toJson();
-    ReservationRepository reservationRepo("data/reservations.json");
+    ReservationRepository reservationRepo(PathConfig::getReservationsPath());
     reservationRepo.add(j);
 
     // -----------------------------
@@ -537,7 +543,7 @@ std::shared_ptr<Reservation> ReservationService::reserve(
     // 4️⃣ Persist through the repository layer
     // -----------------------------
     json j = reservation->toJson();
-    ReservationRepository reservationRepo("data/reservations.json");
+    ReservationRepository reservationRepo(PathConfig::getReservationsPath());
     reservationRepo.add(j);
 
     // -----------------------------
@@ -594,7 +600,7 @@ bool ReservationService::modifyReservation(const std::shared_ptr<IUser>& actor,
     if (role == Roles::BookingAgent)
 {
     // ✅ Safely verify ownership from JSON instead of using possibly invalid pointer
-    ReservationRepository rrepo("data/reservations.json");
+    ReservationRepository rrepo(PathConfig::getReservationsPath());
     auto storedJson = rrepo.findById(reservation->getReservationId());
 
     if (!storedJson)
@@ -686,7 +692,7 @@ bool ReservationService::modifyReservation(const std::shared_ptr<IUser>& actor,
 
     // --- 🧠 Update real flight seat availability in flights.json ---
     {
-        FlightRepository flightRepo("data/flights.json");
+        FlightRepository flightRepo(PathConfig::getFlightsPath());
         auto fjson = flightRepo.findById(flight->getFlightNumber());
         if (!fjson)
         {
@@ -736,7 +742,7 @@ bool ReservationService::modifyReservation(const std::shared_ptr<IUser>& actor,
 
     // --- 🧩 Persist updated reservation ---
     {
-        ReservationRepository repo("data/reservations.json");
+        ReservationRepository repo(PathConfig::getReservationsPath());
         json updated = reservation->toJson();
 
         // Make sure only seatId is stored, not full seat object

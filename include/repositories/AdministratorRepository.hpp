@@ -1,7 +1,7 @@
 #ifndef ADMINISTRATORREPOSITORY_HPP
 #define ADMINISTRATORREPOSITORY_HPP
 
-#include "IUserRepository.hpp"
+#include "repositories/IUserRepository.hpp"
 
 class AdministratorRepository : public IUserRepository
 {

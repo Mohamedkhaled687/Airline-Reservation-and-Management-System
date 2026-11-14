@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <cctype>
 #include <utility>
-#include "Seat.hpp"
+#include "core/Seat.hpp"
 //#include "Validator.hpp"
 //#include "Aircraft.hpp"
 

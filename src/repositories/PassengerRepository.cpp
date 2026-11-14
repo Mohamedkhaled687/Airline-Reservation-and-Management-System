@@ -1,5 +1,5 @@
-#include "PassengerRepository.hpp"
-#include "RepositoryUtils.hpp"
+#include "repositories/PassengerRepository.hpp"
+#include "utils/RepositoryUtils.hpp"
 #include <iostream>
 
 PassengerRepository::PassengerRepository(const std::string& path)

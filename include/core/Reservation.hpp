@@ -5,11 +5,11 @@
 #include <memory>
 #include <optional>
 #include <chrono>
-#include <nlohmann/json.hpp>
-#include "IUser.hpp"
-#include "Flight.hpp"
-#include "Seat.hpp"
-#include "IPayment.hpp"
+#include <external/nlohmann/json.hpp>
+#include "roles/IUser.hpp"
+#include "core/Flight.hpp"
+#include "core/Seat.hpp"
+#include "payment/IPayment.hpp"
 
 using json = nlohmann::json;
 

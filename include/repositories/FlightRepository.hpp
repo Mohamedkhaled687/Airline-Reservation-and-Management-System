@@ -1,8 +1,8 @@
 #ifndef FLIGHTREPOSITORY_HPP
 #define FLIGHTREPOSITORY_HPP
 
-#include "IRepository.hpp"
-#include "Flight.hpp"
+#include "repositories/IRepository.hpp"
+#include "core/Flight.hpp"
 #include <memory>
 
 class FlightRepository : public IRepository

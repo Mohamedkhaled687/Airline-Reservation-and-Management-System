@@ -1,6 +1,7 @@
-#include "MaintenanceReport.hpp"
-#include "RepositoryUtils.hpp"
-#include <nlohmann/json.hpp>
+#include "reports/MaintenanceReport.hpp"
+#include "utils/RepositoryUtils.hpp"
+#include "utils/PathConfig.hpp"
+#include <external/nlohmann/json.hpp>
 #include <sstream>
 #include <set>
 #include <iomanip>

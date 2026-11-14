@@ -1,12 +1,12 @@
 #include <iostream>
 #include <iomanip>
-#include "BookingAgent.hpp"
-#include "Passenger.hpp"
-#include "Reservation.hpp"
-#include "ReservationService.hpp"
-#include "Flight.hpp"
-#include "Seat.hpp"
-#include "IPayment.hpp"
+#include "roles/BookingAgent.hpp"
+#include "roles/Passenger.hpp"
+#include "core/Reservation.hpp"
+#include "system/ReservationService.hpp"
+#include "core/Flight.hpp"
+#include "core/Seat.hpp"
+#include "payment/IPayment.hpp"
 
 BookingAgent::BookingAgent(const std::string& uname, const std::string& plainPwd) : 
                            IUser(uname, "BA" + IdGenerator::generateId() , plainPwd, Roles::BookingAgent, IsPasswordHashed::no ) {}

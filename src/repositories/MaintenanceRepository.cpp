@@ -1,5 +1,5 @@
-#include "MaintenanceRepository.hpp"
-#include "RepositoryUtils.hpp"
+#include "repositories/MaintenanceRepository.hpp"
+#include "utils/RepositoryUtils.hpp"
 
 
 MaintenanceRepository::MaintenanceRepository(const std::string& path)

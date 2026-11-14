@@ -1,27 +1,27 @@
 #ifndef ADMINISTRATOR_HPP
 #define ADMINISTRATOR_HPP
 
-#include "IUser.hpp"
-#include "Passenger.hpp"
-#include "BookingAgent.hpp"
-#include "Pilot.hpp"
-#include "FlightAttendent.hpp"
+#include "roles/IUser.hpp"
+#include "roles/Passenger.hpp"
+#include "roles/BookingAgent.hpp"
+#include "crew/Pilot.hpp"
+#include "crew/FlightAttendent.hpp"
 
-#include "FlightRepository.hpp"
-#include "ReservationRepository.hpp"
-#include "AircraftRepository.hpp"
-#include "PassengerRepository.hpp"
-#include "BookingAgentRepository.hpp"
-#include "AdministratorRepository.hpp"
-#include "MaintenanceRepository.hpp"
+#include "repositories/FlightRepository.hpp"
+#include "repositories/ReservationRepository.hpp"
+#include "repositories/AircraftRepository.hpp"
+#include "repositories/PassengerRepository.hpp"
+#include "repositories/BookingAgentRepository.hpp"
+#include "repositories/AdministratorRepository.hpp"
+#include "repositories/MaintenanceRepository.hpp"
 
-#include "Aircraft.hpp"
-#include "Flight.hpp"
-#include "MaintenanceLog.hpp"
+#include "core/Aircraft.hpp"
+#include "core/Flight.hpp"
+#include "core/MaintenanceLog.hpp"
 
-#include "MaintenanceReport.hpp"
-#include "OperationalReport.hpp"
-#include "UserActivityReport.hpp"
+#include "reports/MaintenanceReport.hpp"
+#include "reports/OperationalReport.hpp"
+#include "reports/UserActivityReport.hpp"
 
 #include <memory>
 #include <string>
