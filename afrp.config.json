@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Airline-Reservation-and-Management-System",
+    "language": "cpp",
+    "std": "c++17",
+    "toolchain": "msys2-ucrt64",
+    "test_framework": "catch2",
+    "compiler": "g++"
+  },
+  "paths": {
+    "docs_dir": "docs",
+    "traceability_matrix": "docs/traceability_matrix.md",
+    "testing_plan": "docs/testing_plan.md",
+    "src_dirs": [
+      "src",
+      "include"
+    ],
+    "test_dirs": [
+      "tests"
+    ],
+    "test_data_dir": "data/test_env",
+    "production_data_dir": "data"
+  },
+  "commands": {
+    "build": "powershell -ExecutionPolicy Bypass -Command \"& C:\\msys64\\ucrt64\\bin\\g++.exe -std=c++17 -Wall -Wextra -Iinclude -Ithird_party (Get-ChildItem -Recurse -Filter *.cpp src | ForEach-Object { $_.FullName }) -o bin/AirlineReservationSystem.exe\"",
+    "test_all": "powershell -ExecutionPolicy Bypass -File .\\run_tests.ps1 -Xml",
+    "test_tiers": {
+      "l0": "powershell -ExecutionPolicy Bypass -File .\\run_tests.ps1 -Tier l0 -Xml",
+      "l1": "powershell -ExecutionPolicy Bypass -File .\\run_tests.ps1 -Tier l1 -Xml",
+      "l2": "powershell -ExecutionPolicy Bypass -File .\\run_tests.ps1 -Tier l2 -Xml"
+    }
+  },
+  "artifacts": {
+    "junit_xml_glob": "reports/*.xml",
+    "logs_dir": "reports/logs",
+    "dumps_dir": "reports/dumps",
+    "build_log": "reports/logs/build.log",
+    "tier_logs": {
+      "l0": "reports/logs/l0.log",
+      "l1": "reports/logs/l1.log",
+      "l2": "reports/logs/l2.log"
+    }
+  },
+  "failure_policy": {
+    "fail_fast_on_build": true,
+    "run_all_test_tiers_on_failure": true,
+    "preserve_data_isolation": true
+  },
+  "metadata": {
+    "description": "Deterministic C++ testbed for automated trigger-based agentic debugging and regression resolution (AFRP).",
+    "baseline_status": "green"
+  }
+}
