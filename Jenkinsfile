@@ -158,11 +158,11 @@ pipeline {
         powershell '''
             Write-Host "=== Stage: Verify Production Data Isolation ===" -ForegroundColor Cyan
 
-            # Check for any modified or untracked files in data/, excluding data/Test_Env/*.json
-            $violations = & git status --porcelain -- "data/" ":(exclude)data/Test_Env/*.json"
+            # Check for any modified or untracked files in data/, excluding data/test_env/*.json
+            $violations = & git status --porcelain -- "data/" ":(exclude)data/test_env/*.json"
             
             if ($violations) {
-                Write-Host "FATAL: Test execution mutated protected files outside data/Test_Env/*.json:" -ForegroundColor Red
+                Write-Host "FATAL: Test execution mutated protected files outside data/test_env/*.json:" -ForegroundColor Red
                 Write-Host $violations -ForegroundColor Red
                 exit 1
             }
