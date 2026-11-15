@@ -58,12 +58,12 @@ A robust **Three-Tiered Testing Pyramid** provides full bi-directional traceabil
 |  Tier  | Suite Name               | Source File                                                | Assertions |  Result   | Key Requirements Covered                   |
 | :----: | :----------------------- | :--------------------------------------------------------- | :--------: | :-------: | :----------------------------------------- |
 | **L0** | Seat Tests               | `tests/unit/core/test_Seat.cpp`                            |     16     | 🟢 PASSED | [FRS-1.3], [FRS-3.2]                       |
-| **L0** | Aircraft Tests           | `tests/unit/core/test_Aircraft.cpp`                        |    323     | 🟢 PASSED | [FRS-1.2], [FRS-1.3]                       |
+| **L0** | Aircraft Tests           | `tests/unit/core/test_Aircraft.cpp`                        |     26     | 🟢 PASSED | [FRS-1.2], [FRS-1.3]                       |
 | **L0** | Flight Tests             | `tests/unit/core/test_Flight.cpp`                          |     25     | 🟢 PASSED | [FRS-1.4], [FRS-1.5]                       |
 | **L0** | MaintenanceLog Tests     | `tests/unit/core/test_MaintenanceLog.cpp`                  |     12     | 🟢 PASSED | [FRS-1.6]                                  |
 | **L0** | IUser & Roles Tests      | `tests/unit/roles/test_IUser.cpp`                          |     33     | 🟢 PASSED | [FRS-2.1], [FRS-2.2], [FRS-2.3]            |
 | **L0** | Payment Tests            | `tests/unit/payment/test_Payment.cpp`                      |     11     | 🟢 PASSED | [FRS-3.4]                                  |
-| **L0** | IdGenerator Tests        | `tests/unit/utils/test_IdGenerator.cpp`                    |   5,201    | 🟢 PASSED | [FRS-1.6], [FRS-3.3]                       |
+| **L0** | IdGenerator Tests        | `tests/unit/utils/test_IdGenerator.cpp`                    |     6      | 🟢 PASSED | [FRS-1.6], [FRS-3.3]                       |
 | **L0** | JsonHandler Tests        | `tests/unit/utils/test_JsonHandler.cpp`                    |     12     | 🟢 PASSED | [NFR-01]                                   |
 | **L0** | Repositories Tests       | `tests/unit/repositories/test_Repositories.cpp`            |     20     | 🟢 PASSED | [FRS-1.4], [FRS-2.1], [FRS-2.2]            |
 | **L1** | ReservationService Tests | `tests/unit/integration/test_ReservationService_Final.cpp` |     51     | 🟢 PASSED | [FRS-3.3], [FRS-3.5], [FRS-3.6], [FRS-3.7] |
