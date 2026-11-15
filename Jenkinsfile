@@ -153,21 +153,24 @@ pipeline {
             }
         }
 
-        stage('Verify Data Isolation') {
-            steps {
-                powershell '''
-                    Write-Host "=== Stage: Verify Production Data Isolation ===" -ForegroundColor Cyan
-                    
-                    # Ensure production data was never touched during test execution
-                    $diff = & git diff --exit-code data/
-                    if ($LASTEXITCODE -ne 0) {
-                        Write-Host "FATAL: Test execution mutated production data/*.json files!" -ForegroundColor Red
-                        exit 1
-                    }
-                    Write-Host "Data isolation verified: 0 modifications to production data/" -ForegroundColor Green
-                '''
+        stage('Verify Test Data Isolation') {
+    steps {
+        powershell '''
+            Write-Host "=== Stage: Verify Production Data Isolation ===" -ForegroundColor Cyan
+
+            # Check for any modified or untracked files in data/, excluding data/Test_Env/*.json
+            $violations = & git status --porcelain -- "data/" ":(exclude)data/Test_Env/*.json"
+            
+            if ($violations) {
+                Write-Host "FATAL: Test execution mutated protected files outside data/Test_Env/*.json:" -ForegroundColor Red
+                Write-Host $violations -ForegroundColor Red
+                exit 1
             }
-        }
+            Write-Host "Data isolation verified: 0 unauthorized modifications in data/" -ForegroundColor Green
+        '''
+    }
+}
+
     }
 
     post {
